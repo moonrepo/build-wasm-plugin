@@ -1,3 +1,7 @@
+# 0.5.5
+
+- Changes for the moonrepo -> Titon rebrand.
+
 # 0.5.4
 
 - Fixed invalid annotation values triggering an error.

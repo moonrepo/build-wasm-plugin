@@ -1,6 +1,6 @@
 # Build WASM plugin
 
-This action will build Rust-based [WASM plugins](https://moonrepo.dev/docs/proto/wasm-plugin) for
+This action will build Rust-based [WASM plugins](https://titon.dev/proto/docs/plugin) for
 distribution, primarily for moon and proto. It achieves this by:
 
 - Finding all buildable packages using `cargo metadata`.
@@ -34,12 +34,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: moonrepo/setup-rust@v1
+      - uses: titon/setup-rust@v1
         with:
           cache: false
           targets: wasm32-wasi
       - id: build
-        uses: moonrepo/build-wasm-plugin@v0
+        uses: titon/build-wasm-plugin@v0
       - if: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
         uses: ncipollo/release-action@v1
         with:
@@ -67,7 +67,7 @@ permissions:
 
 ```yaml
 - id: build
-  uses: moonrepo/build-wasm-plugin@v0
+  uses: titon/build-wasm-plugin@v0
   with:
     publish: true
   env:
